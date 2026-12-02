@@ -127,8 +127,9 @@ no Clerk satellite and no Clerk code here.
 5. **`getViewer()`** (`lib/viewer.ts`, server only) → `visitor` | `account` (signed in,
    not approved) | `member` (**`membership.status === "approved"` only**, never mere
    membership). Calling it makes that page dynamic — the Nav avoids this by asking `/auth/me`.
-6. `/auth/signout` (POST) clears the cookie only. Nookery's own sign-out is a separate
-   link in the Nav menu (`nookery.io/sign-out`).
+6. `/auth/signout` (POST) clears the cookie only; it does not sign them out of Nookery.
+7. Failures redirect to `/?auth=failed` (or `=unavailable`); `components/AuthNotice.tsx`
+   reads the param on the client, shows a dismissible notice and strips it from the URL.
 
 If `LINKED_SITE_SECRET` or `GLAUM_SESSION_SECRET` (≥ 32 chars) is unset the whole
 thing is off: `/auth/start` redirects to `/?auth=unavailable`, `/auth/me` reports
