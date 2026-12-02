@@ -20,6 +20,13 @@ Attunement, Benefits, Tenets, Policies. Below `md` it
 collapses to a hamburger menu that closes on link click. Footer: Instagram
 link and "Glåüm.ca © 2022 – Sponsored by Shrimp™".
 
+**Sign-in slot** (`components/AccountSlot.tsx`, last item in the nav, desktop
+and mobile): "Sign in" for a visitor; for someone signed in, their Nookery
+name (and small round avatar) opening a small menu with "Sign out" and "Sign out
+of Nookery". Hidden entirely until the auth env vars are set. Copy is
+placeholder pending Chanté's approval. Mechanics: `docs/architecture.md` →
+Sign-in handoff. Failure lands on `/?auth=failed` (no message shown yet).
+
 ## Home (`app/page.tsx`)
 
 Top to bottom, separated by `SectionDivider` glyphs (`°•• ▲ ••°` style):
