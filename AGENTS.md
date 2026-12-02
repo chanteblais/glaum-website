@@ -27,6 +27,7 @@ notices.
 
 **Stack:** Next.js 16 (App Router, Turbopack) · React 19 · TypeScript ·
 Tailwind v4 (CSS-first `@theme`, no `tailwind.config`) · no database ·
+(sign-in via Nookery handoff, optional) ·
 Vercel (target; not yet deployed — the live glaum.ca is still the old
 static site).
 
@@ -71,7 +72,9 @@ static site).
   `lib/` data layer, `db/schema.sql`, and the Drizzle/PGlite/postgres deps
   all live there. Don't rebuild it on `main`; revive the branch. Its docs
   are kept in `docs/` marked as shelved so the design survives.
-- **Every page is static.** No server actions, no env vars, no database.
+- **Every page is static.** No server actions, no database. The only dynamic
+  code is the `/auth/*` Nookery sign-in handoff (`docs/architecture.md`); its
+  env vars are optional.
 - **The events page is also shelved** (2026-09-12): it was one hardcoded
   Luma event and a banner. Last version is on `main` at the commit before
   the "Shelve the events page" merge; `docs/features.md` describes it.

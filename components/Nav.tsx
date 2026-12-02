@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { AccountSlot } from "./AccountSlot";
 
 const links = [
   { href: "/", label: "Home" },
@@ -38,6 +39,7 @@ export function Nav() {
                 {l.label}
               </Link>
             ))}
+            <AccountSlot />
           </div>
 
           {/* Mobile toggle */}
@@ -71,6 +73,7 @@ export function Nav() {
                 {l.label}
               </Link>
             ))}
+            <AccountSlot onNavigate={() => setOpen(false)} />
           </div>
         )}
       </div>
