@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { handoffConfigured } from "@/lib/handoff";
 import { getViewer } from "@/lib/viewer";
-import { nookerySignOutUrl } from "@/lib/handoff";
 
 export const dynamic = "force-dynamic";
 
@@ -13,6 +12,6 @@ export async function GET() {
   const body =
     v.tier === "visitor"
       ? { enabled, tier: v.tier, expired: v.expired }
-      : { enabled, tier: v.tier, name: v.name, avatar: v.avatar, nookerySignOut: nookerySignOutUrl() };
+      : { enabled, tier: v.tier, name: v.name, avatar: v.avatar };
   return NextResponse.json(body, { headers: { "Cache-Control": "no-store" } });
 }

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Libre_Baskerville } from "next/font/google";
 import localFont from "next/font/local";
 import { Nav } from "@/components/Nav";
+import { AuthNotice } from "@/components/AuthNotice";
 import { Footer } from "@/components/Footer";
 import "./globals.css";
 
@@ -43,6 +44,7 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col">
         <Nav />
+        <AuthNotice />
         <main className="flex-1">{children}</main>
         <Footer />
       </body>

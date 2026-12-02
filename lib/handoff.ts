@@ -9,11 +9,6 @@ export function nookeryOrigin(): string {
   return (process.env.NOOKERY_ORIGIN || "https://www.nookery.io").replace(/\/+$/, "");
 }
 
-/** Nookery's own sign-out page (Chanté's choice whether to offer it; see Nav). */
-export function nookerySignOutUrl(): string {
-  return `${nookeryOrigin()}/sign-out`;
-}
-
 /**
  * Nookery only redirects to an exact allowlisted callback: https://glaum.ca/auth/callback or the www twin
  * (no query, no trailing slash). The host must match the one the visitor is on so the handoff cookie comes back.

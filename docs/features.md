@@ -21,11 +21,12 @@ collapses to a hamburger menu that closes on link click. Footer: Instagram
 link and "Glåüm.ca © 2022 – Sponsored by Shrimp™".
 
 **Sign-in slot** (`components/AccountSlot.tsx`, last item in the nav, desktop
-and mobile): "Sign in" for a visitor; for someone signed in, their Nookery
-name (and small round avatar) opening a small menu with "Sign out" and "Sign out
-of Nookery". Hidden entirely until the auth env vars are set. Copy is
-placeholder pending Chanté's approval. Mechanics: `docs/architecture.md` →
-Sign-in handoff. Failure lands on `/?auth=failed` (no message shown yet).
+and mobile): just "Sign in" for a visitor and "Sign out" once signed in (no
+name or menu). Hidden entirely until the auth env vars are set. Mechanics:
+`docs/architecture.md` → Sign-in handoff. **Auth notice**
+(`components/AuthNotice.tsx`): a small dismissible banner under the nav —
+"Sign in didn't work. Please try again." (`?auth=failed`) or "Sign in isn't
+available right now." (`?auth=unavailable`). Copy is plain, pending Chanté's approval.
 
 ## Home (`app/page.tsx`)
 

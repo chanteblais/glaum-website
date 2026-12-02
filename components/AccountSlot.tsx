@@ -6,13 +6,12 @@ import { usePathname } from "next/navigation";
 type Me =
   | { enabled: false }
   | { enabled: true; tier: "visitor"; expired: boolean }
-  | { enabled: true; tier: "account" | "member"; name: string | null; avatar: string | null; nookerySignOut: string };
+  | { enabled: true; tier: "account" | "member"; name: string | null; avatar: string | null; };
 
 // Nav's sign-in slot. Asks /auth/me so every page stays static. Renders nothing until the answer
 // arrives (no flash of "Sign in" for someone who is signed in) and nothing at all if auth is not configured.
 export function AccountSlot({ onNavigate }: { onNavigate?: () => void }) {
   const [me, setMe] = useState<Me | null>(null);
-  const [menu, setMenu] = useState(false);
   const path = usePathname();
 
   useEffect(() => {
@@ -48,32 +47,12 @@ export function AccountSlot({ onNavigate }: { onNavigate?: () => void }) {
     );
   }
 
-  const label = me.name || "Glåümer";
   return (
-    <div className="relative">
-      <button
-        type="button"
-        aria-expanded={menu}
-        className={`${cls} flex items-center gap-2`}
-        onClick={() => setMenu((v) => !v)}
-      >
-        {me.avatar && (
-          // eslint-disable-next-line @next/next/no-img-element -- remote Clerk avatar; not worth an images allowlist
-          <img src={me.avatar} alt="" className="h-7 w-7 rounded-full border border-gold/60 object-cover" />
-        )}
-        <span className="max-w-[10rem] truncate">{label}</span>
+    <form method="post" action="/auth/signout">
+      <input type="hidden" name="next" value={path || "/"} />
+      <button type="submit" className={cls} onClick={onNavigate}>
+        Sign out
       </button>
-      {menu && (
-        <div className="absolute right-0 mt-3 min-w-44 rounded border border-gold/40 bg-plum-deep p-3 space-y-3 shadow-lg">
-          <form method="post" action="/auth/signout">
-            <input type="hidden" name="next" value={path || "/"} />
-            <button type="submit" className={cls}>Sign out</button>
-          </form>
-          <a href={me.nookerySignOut} className="block text-sm text-cream/70 hover:text-gold transition-colors">
-            Sign out of Nookery
-          </a>
-        </div>
-      )}
-    </div>
+    </form>
   );
 }
