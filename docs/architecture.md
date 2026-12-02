@@ -138,10 +138,15 @@ thing is off: `/auth/start` redirects to `/?auth=unavailable`, `/auth/me` report
 
 | Var | Value |
 |---|---|
-| `LINKED_SITE_SECRET` | the **same** long random string as in the Nookery project |
+| `LINKED_SITE_SECRET` | **Must match Nookery's** (already set there): copy the value from the Nookery Vercel project; do not generate a new one. Rotate by changing both |
 | `GLAUM_SESSION_SECRET` | a different long random string, ≥ 32 chars (`openssl rand -base64 48`); rotating it signs everyone out |
-| `NOOKERY_ORIGIN` | optional, default `https://nookery.io` (local Nookery dev only) |
+| `NOOKERY_ORIGIN` | optional; default `https://www.nookery.io` (the apex 308s to www). Leave unset in production |
 | `AUTH_CALLBACK_URL` | optional, local dev only (e.g. `http://localhost:3001/auth/callback`); Nookery's allowlist must contain it, so leave unset in production |
+
+**Local testing:** Nookery's allowlist (`lib/linked-sites.ts`) holds only the two `https://(www.)glaum.ca/auth/callback`
+URLs, so a localhost callback is refused (live 400) and the full loop cannot run against live Nookery from a laptop. Run a stub of
+`/api/sso/start` + `/api/sso/exchange` and set `NOOKERY_ORIGIN=http://localhost:4010`, `AUTH_CALLBACK_URL=http://localhost:3001/auth/callback`,
+`LINKED_SITE_SECRET=<anything>`, `GLAUM_SESSION_SECRET=<40+ chars>`, then `npm run dev -- -p 3001`.
 
 Not done / known limits: no "silent" first-visit attempt (Nookery has no `prompt=none`;
 redirecting every new visitor to a sign-in page would be wrong for a public site), so

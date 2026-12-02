@@ -6,7 +6,7 @@ export const LINKED_SITE_SECRET_ENV = "LINKED_SITE_SECRET";
 
 /** Where Nookery lives. Override only for a local Nookery dev server. */
 export function nookeryOrigin(): string {
-  return (process.env.NOOKERY_ORIGIN || "https://nookery.io").replace(/\/+$/, "");
+  return (process.env.NOOKERY_ORIGIN || "https://www.nookery.io").replace(/\/+$/, "");
 }
 
 /** Nookery's own sign-out page (Chanté's choice whether to offer it; see Nav). */
