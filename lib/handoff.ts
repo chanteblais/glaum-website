@@ -55,10 +55,19 @@ export type ExchangeResult = {
   membership: { status: string | null; role: string } | null;
 };
 
-/** Server-to-server code exchange. Returns null on any failure; never logs the code, verifier or secret. */
-export async function exchangeCode(code: string, verifier: string): Promise<ExchangeResult | null> {
+export type ExchangeOutcome =
+  | { ok: true; person: ExchangeResult }
+  | { ok: false; retryable: boolean }; // retryable = Nookery 500: the code is already consumed, restart the handoff
+
+/** Burn a code we will not use (state mismatch): a wrong but well-formed verifier consumes it on Nookery's side. */
+export async function burnCode(code: string): Promise<void> {
+  await exchangeCode(code, newVerifier());
+}
+
+/** Server-to-server code exchange; never logs the code, verifier or secret. Never retry the same code. */
+export async function exchangeCode(code: string, verifier: string): Promise<ExchangeOutcome> {
   const secret = process.env[LINKED_SITE_SECRET_ENV];
-  if (!secret) return null;
+  if (!secret) return { ok: false, retryable: false };
   try {
     const res = await fetch(`${nookeryOrigin()}/api/sso/exchange`, {
       method: "POST",
@@ -69,19 +78,19 @@ export async function exchangeCode(code: string, verifier: string): Promise<Exch
     });
     if (!res.ok) {
       console.warn(`[auth] Nookery exchange refused: HTTP ${res.status}`);
-      return null;
+      return { ok: false, retryable: res.status === 500 };
     }
     const j = (await res.json()) as Partial<ExchangeResult>;
-    if (typeof j.clerkUserId !== "string" || !j.clerkUserId) return null;
+    if (typeof j.clerkUserId !== "string" || !j.clerkUserId) return { ok: false, retryable: false };
     const m = j.membership;
-    return {
+    return { ok: true, person: {
       clerkUserId: j.clerkUserId,
       name: typeof j.name === "string" ? j.name : null,
       imageUrl: typeof j.imageUrl === "string" && j.imageUrl.startsWith("https://") ? j.imageUrl : null,
       membership: m && typeof m.role === "string" ? { status: typeof m.status === "string" ? m.status : null, role: m.role } : null,
-    };
+    } };
   } catch {
     console.warn("[auth] Nookery exchange failed (network/timeout)");
-    return null;
+    return { ok: false, retryable: false };
   }
 }

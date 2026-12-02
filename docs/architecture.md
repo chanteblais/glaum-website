@@ -110,7 +110,11 @@ no Clerk satellite and no Clerk code here.
 2. Nookery signs them in if needed and returns to `/auth/callback?code&state`.
 3. The callback **compares `state` to the cookie first** (constant time); a mismatch,
    missing or expired cookie goes to `/?auth=failed` without contacting Nookery. The
-   handoff cookie is single use. Then it POSTs `{code, code_verifier}` plus the
+   handoff cookie is single use. **On a mismatch/missing cookie the code is burned**: the
+   callback calls the exchange with a fresh throwaway well-formed verifier (a wrong
+   well-formed verifier consumes the code on Nookery's side), then redirects clean. A
+   Nookery 500 means the code was already consumed, so the handoff is restarted once
+   (`/auth/start?r=1`), never retried with the same code. Then it POSTs `{code, code_verifier}` plus the
    `x-linked-site-secret` header to `/api/sso/exchange` (server to server, 8 s timeout),
    sets glaum.ca's own session cookie and redirects to a clean URL (`Referrer-Policy:
    no-referrer`, so the code leaves the address bar). 10 callbacks/min/IP/instance

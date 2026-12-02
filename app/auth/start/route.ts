@@ -12,7 +12,7 @@ export async function GET(req: NextRequest) {
 
   const state = newState();
   const verifier = newVerifier();
-  const token = sign({ state, verifier, next, exp: Date.now() + 15 * 60_000 }, "handoff");
+  const token = sign({ state, verifier, next, exp: Date.now() + 15 * 60_000, retried: req.nextUrl.searchParams.get("r") === "1" }, "handoff");
   if (!token) return NextResponse.redirect(new URL("/?auth=unavailable", req.nextUrl.origin), 303);
 
   const target = new URL(`${nookeryOrigin()}/api/sso/start`);
